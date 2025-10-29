@@ -1,0 +1,1413 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+
+}
+/* Основной стиль */
+body {
+  margin: 0;
+  padding: 0;
+     
+}
+
+
+body.horizontal-scroll {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-section {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Контейнер ripple-анимации */
+.ripple-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #709DFF 0%,
+    #EDF9FF 60%,
+    #FFFFFF 100%
+  );
+  box-shadow: 0 0 40px 10px rgba(186, 208, 255, 0.6);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.ripple:nth-child(1) {
+  animation: ripple1 4s ease-out forwards;
+}
+.ripple:nth-child(2) {
+  animation: ripple2 4s 0.3s ease-out forwards;
+}
+.ripple:nth-child(3) {
+  animation: ripple3 4s 0.6s ease-out forwards;
+}
+.ripple:nth-child(4) {
+  animation: ripple4 4s 0.9s ease-out forwards;
+}
+
+/* Анимации с разными размерами */
+@keyframes ripple1 {
+  0% { width: 0; height: 0; opacity: 0.2; }
+  100% { width: 2200px; height: 2200px; opacity: 0.5; }
+}
+@keyframes ripple2 {
+  0% { width: 0; height: 0; opacity: 0.6; }
+  100% { width: 1426px; height: 1426px; opacity: 0.5; }
+}
+@keyframes ripple3 {
+  0% { width: 0; height: 0; opacity: 0.6; }
+  100% { width: 1126px; height: 1126px; opacity: 0.7; }
+}
+@keyframes ripple4 {
+  0% { width: 0; height: 0; opacity: 0.6; }
+  100% { width: 844px; height: 844px; opacity: 0.8; }
+}
+
+/* Центрированный контент */
+.center-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+}
+
+/* Белый круг под логотипом */
+.white-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 555px;
+  height: 555px;
+  background: white;
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Обертка логотипа и кнопки */
+.center-elements {
+  position: relative;
+  z-index: 2;
+  margin-top: 50px;
+}
+
+/* Логотип */
+.logo {
+  font-family: Involve-Bold;
+  font-size: 128px;
+  font-weight: bold;
+  color: #1a1a1a;
+  opacity: 0;
+  animation: Ok 2s 3s ease-out forwards;
+}
+
+/* Кнопка */
+.install-button {
+  margin-top: 8px;
+  padding: 15px 32px;
+  font-family: Involve-Regular;
+  font-size: 24px;
+  background-color: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 48px;
+  cursor: pointer;
+  opacity: 0;
+  transition: background 0.3s ease;
+  animation: Ok 2s 3s ease-out forwards;
+}
+
+@keyframes Ok {
+  0% { opacity: 0; }
+  100% { opacity: 1.0; }
+
+}
+
+.install-button:hover {
+  background-color: #709DFF;
+}
+
+.install-button:active {
+  
+  background-color: #4978DE;
+}
+
+
+
+
+  
+.fixed-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 0;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease, background-color 0.3s;
+            z-index: 1000;
+        }
+        
+        .fixed-menu.visible {
+            transform: translateY(0);
+        }
+        
+        .menu-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-left: 55px;
+            padding-right: 55px;
+        }
+        
+        .menu-items {
+            display: flex;
+            justify-content: space-between;
+            font-family: Involve-Regular;
+            font-size: 18px;
+            gap: 117px;
+        }
+        
+        .menu-items a {
+            text-decoration: none;
+            color: #333333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .menu-items a:hover {
+            color: #007bff;
+        }
+        
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: transform 0.3s;
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+       
+
+
+/* Текстовый блок ниже */
+.text-block {
+  height: 600px;
+  padding: 60px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  box-sizing: border-box;
+  text-align: center;
+  
+}
+
+.text-block :hover{
+  transform: scale(1.05, 1.05);
+}
+
+.text-wrapper {
+  max-width: 800px;
+  transition: 400ms;
+}
+
+p {
+    
+  font-family: "Involve-Regular"; 
+  font-size: 28px;
+}
+
+
+
+
+.text-fun {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+
+  
+}
+
+
+.cards {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 160px;
+  padding-bottom: 160px;
+  padding-left: 55px;
+  padding-right: 55px;
+  background-color: #F6F9FF;
+}
+
+.cards .red {
+  background-color: #FFE8DF;
+}
+
+.cards .blue {
+  background-color: #FFF8E8;
+}
+
+.cards .green {
+  background-color: #DDE8FF;
+}
+
+.cards .card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  height: 392px;
+  width: 432px;
+  border-radius: 48px;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  transition: 400ms;
+}
+
+.cards .card p.tip {
+  font-family: "SFT"; 
+  font-size: 60px;
+  font-weight: lighter;
+  line-height: 90%;
+  padding-bottom: 24px;
+  
+  
+}
+
+.cards .card p.second-text {
+  font-family: "Involve-Regular"; 
+  font-size: 20px;
+}
+
+.cards .card:hover {
+  transform: scale(1.1, 1.1);
+}
+
+.cards:hover > .card:not(:hover) {
+  filter: blur(10px);
+  transform: scale(0.9, 0.9);
+}
+
+#he2 {
+  display: flex;
+  font-family: "SFT"; 
+  font-size: 96px;
+  font-weight: lighter;
+  line-height: 90%;
+}
+
+.vnot {
+  display: flex;
+  flex-direction: row;
+  padding-top: 128px;
+  padding-left: 156px;
+  padding-bottom: 411px;
+  padding-right: 104px;
+}
+
+.otz {
+  display: flex;
+  flex-direction: row;
+  overflow: visible; /* Важно! */
+  
+  }
+
+.scroll {
+
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  gap: 16px;
+  scrollbar-width: none; /* Скрываем скроллбар */
+  overscroll-behavior-x: contain; /* Блокирует скролл страницы */
+ 
+}
+
+
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+
+
+.scroll_content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 16px;
+}
+
+.figur {
+  scroll-snap-align: center;
+  display: flex;
+  height: 472px;
+  width: 520px;
+  border-radius: 48px;
+  flex:  0 0 auto;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  flex-direction: column;
+}
+
+.card-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  
+}
+
+.texot {
+  font-family: "Involve-Regular"; 
+  font-size: 28px;
+}
+
+#ff {
+  background-color: #FFF8E8;
+}
+
+#fS {
+  background-color: #FFE8DF;
+}
+
+#fT {
+  background-color: #DDE8FF;
+}
+
+.but {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 240px;
+  padding-bottom: 240px;
+  background-color: #F6F9FF;
+}
+
+#nad {
+  font-family: "SFT"; 
+  font-size: 96px;
+  font-weight: lighter;
+  line-height: 90%;
+  padding-bottom: 54px;
+
+  position: relative;
+  letter-spacing: 4px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #000, #fff, #000);
+  background-repeat: no-repeat;
+  background-size: 80%;
+  animation: animate 10s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0);
+  
+}
+
+@keyframes animate {
+  0% {
+    background-position: -500%;
+    
+  }
+  100% {
+    background-position: 500%;
+  }
+}
+
+
+.btn {
+  margin-top: 8px;
+  padding: 15px 32px;
+  font-family: Involve-Regular;
+  font-size: 24px;
+  background-color: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 48px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #709DFF;
+}
+
+.btn:active {
+  
+  background-color: #4978DE;
+}
+
+
+#us {
+  font-size: 36px;
+}
+
+
+
+
+.faq {
+
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 155px;
+  padding-right: 155px;
+  flex-direction: column;
+  padding-top: 224px;
+  padding-bottom: 224px;
+
+}
+
+
+#z {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "SFT"; 
+  font-size: 96px;
+  font-weight: lighter;
+  line-height: 90%;
+  padding-bottom: 70px;
+}
+
+summary {
+  
+  cursor: pointer;
+  padding: 10px;
+  font-family: "Involve-Regular"; 
+  font-size: 36px;
+  transition: .3s;
+  border-bottom: 1px solid;
+  user-select: none;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+details > div {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: auto;
+  height: 100%;
+  user-select: none;
+  padding: 0 20px;
+  line-height: 1.5;
+  
+}
+
+
+
+details > div > p {
+  flex: 1;
+  font-family: "Involve-Regular"; 
+  font-size: 28px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+
+     
+}
+
+.otvet {
+  font-size: 28px;
+}
+
+
+
+
+@keyframes showContent {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 155px;
+  padding-right: 155px;
+  background-color: #F6F9FF;
+}
+
+fo {
+  --bg-color: #111;
+  background-color: var(--bg-color);
+  padding: 1rem 2rem;
+  border-radius: 1.25rem;
+
+}
+
+.loader {
+  font-family: Involve-Bold;
+  font-size: 25px;
+  font-weight: bold;
+  color: rgb(124, 124, 124);
+  -webkit-box-sizing: content-box;
+  box-sizing: content-box;
+  height: 60px;
+  padding: 10px 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  border-radius: 8px;
+}
+
+h3 {
+  font-size: 54px;
+}
+
+.words {
+  overflow: hidden;
+  position: relative;
+}
+.words::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--bg-color) 10%,
+    transparent 30%,
+    transparent 70%,
+    var(--bg-color) 90%
+  );
+  z-index: 20;
+}
+
+.word {
+  display: block;
+  height: 100%;
+  padding-left: 6px;
+  color: #709DFF;
+  animation: spin_4991 4s infinite;
+}
+
+#ul {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+@keyframes spin_4991 {
+  10% {
+    -webkit-transform: translateY(-102%);
+    transform: translateY(-102%);
+  }
+
+  25% {
+    -webkit-transform: translateY(-100%);
+    transform: translateY(-100%);
+  }
+
+  35% {
+    -webkit-transform: translateY(-202%);
+    transform: translateY(-202%);
+  }
+
+  50% {
+    -webkit-transform: translateY(-200%);
+    transform: translateY(-200%);
+  }
+
+  60% {
+    -webkit-transform: translateY(-302%);
+    transform: translateY(-302%);
+  }
+
+  75% {
+    -webkit-transform: translateY(-300%);
+    transform: translateY(-300%);
+  }
+
+  85% {
+    -webkit-transform: translateY(-402%);
+    transform: translateY(-402%);
+  }
+
+  100% {
+    -webkit-transform: translateY(-400%);
+    transform: translateY(-400%);
+  }
+
+
+  
+}
+
+
+@media (max-width: 1280px) {
+
+  .cards .card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    height: 359px;
+    width: 395px;
+    border-radius: 48px;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    transition: 400ms;
+  }
+
+  .cards .card p.tip {
+    font-family: "SFT"; 
+    font-size: 55px;
+    font-weight: lighter;
+    line-height: 90%;
+    padding-bottom: 24px;
+    
+    
+  }
+
+  .cards .card p.second-text {
+    font-family: "Involve-Regular"; 
+    font-size: 20px;
+  }
+
+  .menu-items {
+    display: flex;
+    justify-content: space-between;
+    font-family: Involve-Regular;
+    font-size: 16px;
+    gap: 100px;
+  }
+
+ #he2 {
+    display: flex;
+    font-family: "SFT"; 
+    font-size: 80px;
+    font-weight: lighter;
+    line-height: 90%;
+  }
+
+  .vnot {
+    display: flex;
+    flex-direction: row;
+    padding-top: 128px;
+    padding-left: 127px;
+    padding-right: 24px;
+    padding-bottom: 24px;
+  }
+
+  .otz {
+    display: flex;
+    flex-direction: row;
+    padding-bottom: 128px;
+    padding-top: 128px;
+  }
+
+  
+  .figur {
+    scroll-snap-align: center;
+    display: flex;
+    height: 457px;
+    width: 504px;
+    border-radius: 48px;
+    flex:  0 0 auto;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    flex-direction: column;
+  }
+
+  .texot p {
+    font-family: "Involve-Regular"; 
+    font-size: 28px;
+  }
+
+  .scroll {
+    display: flex;
+    flex-direction: row;
+  }
+
+  #nad {
+    
+    font-size: 80px;
+
+  }
+
+  #z {
+    
+    font-size: 80px;
+
+  }
+
+  summary {
+    font-size: 32px;
+
+  }
+
+  .otvet {
+    font-size: 28px;
+  }
+  
+}
+
+@media (max-width: 960px) {
+
+
+  /* Логотип */
+.logo {
+  font-family: Involve-Bold;
+  font-size: 105px;
+  font-weight: bold;
+  color: #1a1a1a;
+  opacity: 0;
+  animation: Ok 2s 3s ease-out forwards;
+}
+
+/* Кнопка */
+.install-button {
+  margin-top: 8px;
+  padding: 15px 32px;
+  font-family: Involve-Regular;
+  font-size: 20px;
+  background-color: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 48px;
+  cursor: pointer;
+  opacity: 0;
+  transition: background 0.3s ease;
+  animation: Ok 2s 3s ease-out forwards;
+}
+
+  .cards .card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    height: 276px;
+    width: 305px;
+    border-radius: 48px;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    transition: 400ms;
+  }
+
+  .cards .card p.tip {
+    font-family: "SFT"; 
+    font-size: 40px;
+    font-weight: lighter;
+    line-height: 90%;
+    padding-bottom: 24px;
+    
+    
+  }
+
+  .cards .card p.second-text {
+    font-family: "Involve-Regular"; 
+    font-size: 15px;
+  }
+
+
+  @keyframes ripple1 {
+  0% { width: 0; height: 0; opacity: 0.2; }
+  100% { width: 2200px; height: 2200px; opacity: 0.5; }
+  }
+  @keyframes ripple2 {
+    0% { width: 0; height: 0; opacity: 0.6; }
+    100% { width: 1232px; height: 1232px; opacity: 0.5; }
+  }
+  @keyframes ripple3 {
+    0% { width: 0; height: 0; opacity: 0.6; }
+    100% { width: 1024px; height: 1024px; opacity: 0.7; }
+  }
+  @keyframes ripple4 {
+    0% { width: 0; height: 0; opacity: 0.6; }
+    100% { width: 816px; height: 816px; opacity: 0.8; }
+  }
+
+  .menu-items {
+    display: flex;
+    justify-content: space-between;
+    font-family: Involve-Regular;
+    font-size: 12px;
+    gap: 100px;
+  }
+
+  #he2 {
+    display: flex;
+    font-family: "SFT"; 
+    font-size: 48px;
+    font-weight: lighter;
+    line-height: 90%;
+  }
+
+  .vnot {
+    display: flex;
+    flex-direction: row;
+    padding-top: 128px;
+    padding-left: 127px;
+    padding-bottom: 411px;
+    padding-right: 24px;
+  }
+
+  .otz {
+    display: flex;
+    flex-direction: row;
+    }
+
+  
+  .figur {
+    scroll-snap-align: center;
+    display: flex;
+    height: 400px;
+    width: 464px;
+    border-radius: 48px;
+    flex:  0 0 auto;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    flex-direction: column;
+  }
+
+  .texot p {
+    font-family: "Involve-Regular"; 
+    font-size: 22px;
+  }
+
+
+   #he2 {
+    display: flex;
+    font-family: "SFT"; 
+    font-size: 60px;
+    font-weight: lighter;
+    line-height: 90%;
+  }
+
+  .vnot {
+    display: flex;
+    flex-direction: row;
+    padding-top: 128px;
+    padding-left: 127px;
+    padding-right: 24px;
+    padding-bottom: 24px;
+  }
+
+  .otz {
+    display: flex;
+    flex-direction: row;
+    padding-bottom: 128px;
+  }
+
+  
+  .figur {
+    scroll-snap-align: center;
+    display: flex;
+    height: 378px;
+    width: 417px;
+    border-radius: 48px;
+    flex:  0 0 auto;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    flex-direction: column;
+  }
+
+  .texot p {
+    font-family: "Involve-Regular"; 
+    font-size: 22px;
+  }
+
+  .cl {
+    font-size: 15px;
+  }
+
+  .scroll {
+    display: flex;
+    flex-direction: row;
+  }
+
+}
+
+
+@media (max-width: 834px) {
+
+
+
+  .cards {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    padding-top: 160px;
+    padding-bottom: 160px;
+    padding-left: 55px;
+    padding-right: 55px;
+    background-color: #F6F9FF;
+  }
+
+  .cards .card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    height: 206px;
+    width: 228px;
+    border-radius: 24px;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    transition: 400ms;
+  }
+
+  .card p.tip {
+    font-family: "SFT"; 
+    font-size: 30px;
+    font-weight: lighter;
+    line-height: 90%;
+    padding-bottom: 12px;
+  }
+    
+  .cards .card p.second-text {
+    font-family: "Involve-Regular"; 
+    font-size: 12px;
+  }
+
+  @keyframes ripple1 {
+  0% { width: 0; height: 0; opacity: 0.2; }
+  100% { width: 2200px; height: 2200px; opacity: 0.5; }
+  }
+  @keyframes ripple2 {
+    0% { width: 0; height: 0; opacity: 0.6; }
+    100% { width: 1232px; height: 1232px; opacity: 0.5; }
+  }
+  @keyframes ripple3 {
+    0% { width: 0; height: 0; opacity: 0.6; }
+    100% { width: 921px; height: 921px; opacity: 0.7; }
+  }
+  @keyframes ripple4 {
+    0% { width: 0; height: 0; opacity: 0.6; }
+    100% { width: 704px; height: 704px; opacity: 0.8; }
+  }
+
+  /* Белый круг под логотипом */
+  .white-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 464px;
+    height: 464px;
+    background: white;
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+  }
+
+ .logo {
+    font-family: Involve-Bold;
+    font-size: 112px;
+    font-weight: bold;
+    color: #1a1a1a;
+    opacity: 0;
+    animation: Ok 2s 3s ease-out forwards;
+  }
+
+  /* Кнопка */
+  .install-button {
+    margin-top: 8px;
+    padding: 15px 32px;
+    font-family: Involve-Regular;
+    font-size: 20px;
+    background-color: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 48px;
+    cursor: pointer;
+    opacity: 0;
+    transition: background 0.3s ease;
+    animation: Ok 2s 3s ease-out forwards;
+  }
+
+  p {
+    font-family: "Involve-Regular"; 
+    font-size: 16px;
+  }
+
+  .menu-items {
+    display: flex;
+    justify-content: space-between;
+    font-family: Involve-Regular;
+    font-size: 12px;
+    gap: 50px;
+  }
+
+   #he2 {
+    display: flex;
+    font-family: "SFT"; 
+    font-size: 40px;
+    font-weight: lighter;
+    line-height: 90%;
+  }
+
+  .vnot {
+    display: flex;
+    flex-direction: column;
+    padding-top: 24px;
+    padding-left: 55px;
+    padding-right: 24px;
+    padding-bottom: 24px;
+  }
+
+  .otz {
+    display: flex;
+    flex-direction: row;
+    padding-bottom: 128px;
+  }
+
+  
+  .figur {
+    scroll-snap-align: center;
+    display: flex;
+    height: 264px;
+    width: 291px;
+    border-radius: 24px;
+    flex:  0 0 auto;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    flex-direction: column;
+  }
+
+  .texot p {
+    font-family: "Involve-Regular"; 
+    font-size: 16px;
+  }
+
+  .scroll {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    max-width: 470px;
+    
+    
+  }
+  
+  #nad {
+    font-size: 40px;
+    padding-bottom: 24px;
+  }
+
+  #us {
+    font-size: 20px;
+  }
+
+  #z {
+    font-size: 40px;
+    padding-bottom: 24px;
+
+  }
+
+  summary p {
+    font-size: 18px;
+  }
+
+  .otvet {
+    font-size: 16px;
+  }
+}
+
+
+
+@media (max-width: 375px) {
+
+
+  .cards { 
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    padding-top: 160px;
+    padding-bottom: 160px;
+    padding-left: 55px;
+    padding-right: 55px;
+    background-color: #F6F9FF;
+  }
+
+  .cards .card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    height: 205px;
+    width: 334px;
+    border-radius: 24px;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    transition: 400ms;
+  }
+
+  .cards .card p.tip {
+    font-family: "SFT"; 
+    font-size: 40px;
+    font-weight: lighter;
+    line-height: 90%;
+    padding-bottom: 24px;
+    
+    
+  }
+  .cards .card p.second-text {
+    font-family: "Involve-Regular"; 
+    font-size: 15px;
+  }
+
+   @keyframes ripple1 {
+  0% { width: 0; height: 0; opacity: 0.2; }
+  100% { width: 2200px; height: 2200px; opacity: 0.5; }
+  }
+  @keyframes ripple2 {
+    0% { width: 0; height: 0; opacity: 0.6; }
+    100% { width: 806px; height: 806px; opacity: 0.5; }
+  }
+  @keyframes ripple3 {
+    0% { width: 0; height: 0; opacity: 0.6; }
+    100% { width: 620px; height: 620px; opacity: 0.7; }
+  }
+  @keyframes ripple4 {
+    0% { width: 0; height: 0; opacity: 0.6; }
+    100% { width: 420px; height: 420px; opacity: 0.8; }
+  }
+
+  /* Белый круг под логотипом */
+  .white-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 305px;
+    height: 305px;
+    background: white;
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+  }
+  
+  .logo {
+    font-family: Involve-Bold;
+    font-size: 96px;
+    font-weight: bold;
+    color: #1a1a1a;
+    opacity: 0;
+    animation: Ok 2s 3s ease-out forwards;
+    margin-top: -32px;
+  }
+
+  /* Кнопка */
+  .install-button {
+    margin-top: 0px;
+    padding: 10px 10px;
+    font-family: Involve-Regular;
+    font-size: 17px;
+    background-color: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 48px;
+    cursor: pointer;
+    opacity: 0;
+    transition: background 0.3s ease;
+    animation: Ok 2s 3s ease-out forwards;
+  }
+
+  p {
+    font-family: "Involve-Regular"; 
+    font-size: 17px;
+  }
+
+  .menu-items {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: Involve-Regular;
+    font-size: 10px;
+    gap: 8px;
+  }
+
+    #he2 {
+    display: flex;
+    font-family: "SFT"; 
+    font-size: 44px;
+    font-weight: lighter;
+    line-height: 90%;
+  }
+
+  .vnot {
+    display: flex;
+    flex-direction: column;
+    padding-top: 128px;
+    padding-left: 16px;
+    padding-right: 24px;
+    padding-bottom: 24px;
+  }
+
+  .otz {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 128px;
+  }
+
+  
+  .figur {
+    scroll-snap-align: center;
+    display: flex;
+    height: 240px;
+    width: 343px;
+    border-radius: 48px;
+    flex:  0 0 auto;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    flex-direction: column;
+  }
+
+  .texot {
+    font-family: "Involve-Regular"; 
+    font-size: 16px;
+  }
+
+  .scroll {
+    display: flex;
+    flex-direction: row;
+    
+  }
+
+  #nad {
+    font-size: 44px;
+    padding-bottom: 24px;
+  }
+
+  #us {
+    font-size: 20px;
+  }
+
+  #z {
+    font-size: 44px;
+    padding-bottom: 24px;
+
+  }
+
+  summary  {
+    font-size: 18px;
+  }
+
+  .otvet p {
+    font-size: 17px;
+  }
+
+  .faq {
+    padding: 16px;
+  }
+
+  footer {
+    padding: 16px;
+  }
+
+  #ul p {
+    font-size: 10px;
+    padding-right: 24px;
+}
+
+.fo {
+  scale: 0.5;
+  margin-right: -32px;
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@font-face {
+    font-family: "Involve-Regular"; 
+    src: url("fonts/Involve-Regular.ttf") format("truetype"); 
+    font-style: normal; 
+    font-weight: normal; 
+}
+
+@font-face {
+    font-family: "Involve-Bold"; 
+    src: url("fonts/Involve-Bold.ttf") format("truetype"); 
+    font-style: normal; 
+    font-weight: normal; 
+}
+
+@font-face {
+  font-family: "SFT"; 
+  src: url("fonts/SFT-Schrifted-Serif-TRIAL-Display-ExtraLight.ttf") format("truetype"); 
+  font-style: normal; 
+  font-weight: normal; 
+}
